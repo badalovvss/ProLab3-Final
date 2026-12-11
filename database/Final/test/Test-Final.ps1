@@ -38,7 +38,7 @@ CREATE TABLE dbo.__EFMigrationsHistory(MigrationId nvarchar(150) PRIMARY KEY,Pro
 INSERT dbo.__EFMigrationsHistory VALUES(N'20261031122549_StajBilgileriSutunlariEklendi',N'10.0.13'),(N'20261104200604_SonDegisiklikler',N'10.0.13');
 '@
 $motor = Sorgu 'master' "SELECT CONVERT(varchar(40),SERVERPROPERTY('ProductVersion'))" -Skaler
-if ([int](https://www.google.com/search?q=%24motor.Split%28%27.%27%29%5B0%5D) -lt 16) { throw "SQL Server 2022 (16.x) veya daha yenisi gerekir. Bulunan: $motor" }
+if ([int]($motor.Split('.')[0]) -lt 16) { throw "SQL Server 2022 (16.x) veya daha yenisi gerekir. Bulunan: $motor" }
 Write-Host "SQL Server $motor"
 $gecici = Join-Path ([IO.Path]::GetTempPath()) ('ProlabFinalEf_'+[guid]::NewGuid().ToString('N'))
 [void](New-Item -ItemType Directory -Path $gecici)
