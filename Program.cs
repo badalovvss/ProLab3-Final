@@ -37,7 +37,7 @@ app.MapControllerRoute(
 using (var scope = app.Services.CreateScope())
 {
     var dbContext = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    dbContext.Database.EnsureCreated();
+//     dbContext.Database.EnsureCreated(); // Final migration ile Migrate() kullanilir
 }
 using (var scope = app.Services.CreateScope())
 {

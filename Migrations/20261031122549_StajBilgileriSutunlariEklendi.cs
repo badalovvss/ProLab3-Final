@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
@@ -9,26 +9,17 @@ namespace StajYönetimSistemi.Migrations
     public partial class StajBilgileriSutunlariEklendi : Migration
     {
         /// <inheritdoc />
-        protected override void Up(MigrationBuilder migrationBuilder)
+                protected override void Up(MigrationBuilder migrationBuilder)
         {
-            // Tablo oluşturmak yerine, var olan Kullanicilar tablosuna yeni sütunları ekliyoruz:
-            migrationBuilder.AddColumn<DateTime>(
-                name: "StajBaslangicTarihi",
-                table: "Kullanicilar",
-                type: "datetime2",
-                nullable: true);
-
-            migrationBuilder.AddColumn<DateTime>(
-                name: "StajBitisTarihi",
-                table: "Kullanicilar",
-                type: "datetime2",
-                nullable: true);
-
-            migrationBuilder.AddColumn<string>(
-                name: "StajGunleri",
-                table: "Kullanicilar",
-                type: "nvarchar(max)",
-                nullable: true);
+            // EnsureCreated ile başlamış vize kurulumlarında bu sütunlar zaten bulunabilir.
+            migrationBuilder.Sql("""
+                IF COL_LENGTH(N'dbo.Kullanicilar', N'StajBaslangicTarihi') IS NULL
+                    ALTER TABLE dbo.Kullanicilar ADD StajBaslangicTarihi datetime2 NULL;
+                IF COL_LENGTH(N'dbo.Kullanicilar', N'StajBitisTarihi') IS NULL
+                    ALTER TABLE dbo.Kullanicilar ADD StajBitisTarihi datetime2 NULL;
+                IF COL_LENGTH(N'dbo.Kullanicilar', N'StajGunleri') IS NULL
+                    ALTER TABLE dbo.Kullanicilar ADD StajGunleri nvarchar(max) NULL;
+                """);
         }
 
         /// <inheritdoc />

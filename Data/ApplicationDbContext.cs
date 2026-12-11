@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using StajYönetimSistemi.Models;
 
 namespace StajYönetimSistemi.Data
@@ -7,6 +7,12 @@ namespace StajYönetimSistemi.Data
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
+        }
+
+                protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<Evrak>().ToTable("Evraklar", t => t.UseSqlOutputClause(false));
         }
 
         public DbSet<Kullanici> Kullanicilar { get; set; }
